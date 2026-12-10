@@ -10,6 +10,7 @@ import * as header from "./octogram.header.js";
 import * as homePage from "./octogram.home.js";
 import * as footer from "./octogram.footer.js";
 import {getStringRef} from "./octogram.translations.js";
+import {getReleases} from "./octogram.requests.js";
 
 const id = 'changelog';
 
@@ -100,23 +101,12 @@ function loadVersions(replaceTo) {
 	if (typeof precachedResponse != 'undefined') {
 		loadWithResponse(replaceTo, precachedResponse);
 	} else {
-		const XML = new XMLHttpRequest();
-		XML.open('GET', 'https://api.github.com/repos/OctoGramApp/OctoGram/releases?cache='+Math.random().toString(), true);
-		XML.send();
-		XML.addEventListener('readystatechange', (e) => {
-			if (e.target.readyState === 4 && e.target.status === 200) {
-				let response = JSON.parse(e.target.responseText);
-
-				if (response.length > 0) {
-					if (response.length > 20) {
-						response = response.slice(0, 20);
-					}
-
-					precachedResponse = response;
-					loadWithResponse(replaceTo, response);
-				}
+		getReleases().then((response) => {
+			if (response.length > 0) {
+				precachedResponse = response.slice(0, 20);
+				loadWithResponse(replaceTo, precachedResponse);
 			}
-		});
+		}).catch(() => {});
 	}
 }
 

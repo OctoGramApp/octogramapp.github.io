@@ -1,0 +1,37 @@
+name: Optimize assets
+
+on:
+  push:
+    paths:
+      - 'assets/images/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimize-assets-${{ github.ref }}
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install cwebp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
+
+      - name: Generate WebP
+        run: |
+          shopt -s globstar nullglob nocaseglob
+          for src in assets/images/**/*.{png,jpg,jpeg}; do
+            cwebp -quiet -q 85 -m 6 "$src" -o "${src%.*}.webp"
+          done
+
+      - name: Commit changes
+        run: |
+          git add assets/images
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898099+github-actions[bot]@users.noreply.github.com' commit -m 'Generate WebP images'
+          git push

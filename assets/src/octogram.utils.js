@@ -4,35 +4,14 @@ let currentPageId;
 let currentPageOnDestroyCallback;
 
 function fixInjectionTags(text) {
-	const VALID_TAGS = ['b', '/b', 'code', '/code', '/a'];
-	const TAG_REPLACEMENTS = {
-		'b': '<span class="bold">',
-		'/b': '</span>',
-		'code': '<span class="code">',
-		'/code': '</span>'
-	};
-
-	if (text.indexOf('<') !== -1) {
-		for(const [i, tag] of text.split('<').entries()) {
-			if (i !== 0) {
-				const realTag = tag.split('>')[0];
-				const isLinkTag = realTag.startsWith('a href="https://') || realTag.startsWith("a href='https://");
-				if (VALID_TAGS.includes(realTag.toLowerCase()) || isLinkTag) {
-					const replacement = TAG_REPLACEMENTS[realTag.toLowerCase()];
-					if (isLinkTag) {
-						if (realTag.indexOf('target=') === -1) {
-							text = text.replaceAll('<'+realTag+'>', '<'+realTag+' target="_blank">');
-						}
-					} else if (replacement){
-						text = text.replaceAll('<'+realTag+'>', replacement);
-					}
-				} else {
-					text = text.replaceAll('<'+realTag+'>', '');
-				}
-			}
-		}
-	}
-
+	text = text.replaceAll('<', '&lt;');
+	text = text.replaceAll('>', '&gt;');
+	text = text.replace(/&lt;b&gt;/gi, '<span class="bold">');
+	text = text.replace(/&lt;code&gt;/gi, '<span class="code">');
+	text = text.replace(/&lt;\/(b|code)&gt;/gi, '</span>');
+	text = text.replace(/&lt;a\s+href=(["'])(https:\/\/[^"'\s]+)\1[^]*?&gt;/gi, '<a href="$2" target="_blank" rel="noopener">');
+	text = text.replace(/&lt;\/a&gt;/gi, '</a>');
+	text = text.replace(/&lt;\/?[a-z][^]*?&gt;/gi, '');
 	text = text.replaceAll('\n', '<br/>');
 	text = text.replaceAll('\r', '');
 

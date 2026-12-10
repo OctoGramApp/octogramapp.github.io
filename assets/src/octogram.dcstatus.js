@@ -230,7 +230,7 @@ function generateExpandableContainer({
 	ipContainerTitle.classList.add('title');
 	ipContainerTitle.textContent = getStringRef('DCSTATUS_SERVER_ADDRESS');
 	const ipContainerContent = document.createElement('div');
-	ipContainerContent.classList.add('text');
+	ipContainerContent.classList.add('text', 'selectable');
 	ipContainerContent.textContent = config.DATACENTER_IPS[datacenterId - 1];
 	const ipContainer = document.createElement('div');
 	ipContainer.classList.add('indicator');

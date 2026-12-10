@@ -1,12 +1,8 @@
 import {
-    Client,
+    ClientEncrypted,
     ClientPlain,
     ConnectionError,
     getRandomId,
-    StorageMemory,
-    TLWriter,
-    base64EncodeUrlSafe,
-    rleEncode,
 } from "../lib/mtkruto.esmc.js";
 
 let dcId;
@@ -74,37 +70,27 @@ function registerDatacenterConnection(forceReloadAuthKey = false, currentAuthKey
             if (!authKey || forceReloadAuthKey) {
                 authKeyPromise = new Promise((resolve) => {
                     postMessage({ status: 'creating_keys' });
-                    const clientPlain = new ClientPlain({ initialDc: dcId });
+                    const clientPlain = new ClientPlain(dcId);
                     clientPlain.connect().then(() => {
                         postMessage({ status: 'exchanging_encryption_keys' });
-                        clientPlain.createAuthKey().then((currentClientAuthKey) => {
+                        clientPlain.createAuthKey(false).then((currentClientAuthKey) => {
                             authKey = currentClientAuthKey[0];
                             postMessage({
                                 intent: 'save_auth_key',
                                 authKey: authKey
                             });
-                            clientPlain.disconnect().then(() => resolve());
+                            clientPlain.disconnect();
+                            resolve();
                         });
                     });
                 });
             }
 
             authKeyPromise.then(() => {
-                const writer = new TLWriter();
-                writer.writeString(dcId);
-                writer.writeBytes(authKey);
-                writer.writeInt32(0);
-                writer.write(new Uint8Array([0]));
-                writer.writeInt64(0n);
-
                 postMessage({ status: 'connecting' });
-                const authString = base64EncodeUrlSafe(rleEncode(writer.buffer));
-                cachedClient = new Client({
-                    storage: new StorageMemory(authString)
-                });
+                cachedClient = new ClientEncrypted(dcId, 0);
                 clientConnectionsPromise = new Promise((resolveDict) => {
-                    cachedClient.setDc(dcId);
-                    cachedClient.connect().then(() => {
+                    cachedClient.setAuthKey(authKey).then(() => cachedClient.connect()).then(() => {
                         resolveDict();
                         resolve();
                     });

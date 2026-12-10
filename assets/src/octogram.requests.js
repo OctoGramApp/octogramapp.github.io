@@ -53,6 +53,35 @@ function tryToLoadWithApi(repoName, fileName) {
 	});
 }
 
+function getReleases() {
+	try {
+		const cachedReleases = JSON.parse(sessionStorage.getItem('releases'));
+		if (cachedReleases && Date.now() - cachedReleases.time < 600000) {
+			return Promise.resolve(cachedReleases.data);
+		}
+	} catch(_) {}
+
+	return new Promise((resolve, reject) => {
+		const XML = new XMLHttpRequest();
+		XML.open('GET', 'https://api.github.com/repos/OctoGramApp/OctoGram/releases', true);
+		XML.send();
+		XML.addEventListener('readystatechange', (e) => {
+			if (e.target.readyState === 4) {
+				if (e.target.status === 200) {
+					const response = JSON.parse(e.target.responseText);
+					try {
+						sessionStorage.setItem('releases', JSON.stringify({ time: Date.now(), data: response }));
+					} catch(_) {}
+					resolve(response);
+				} else {
+					reject('Failed to get releases from github api');
+				}
+			}
+		});
+	});
+}
+
 export {
 	initRequest,
+	getReleases,
 };

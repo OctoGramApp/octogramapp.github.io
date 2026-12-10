@@ -1,0 +1,51 @@
+name: Update MTKruto
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'MTKruto version (empty = latest)'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .github/mtkruto
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Set version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          VERSION=${VERSION:-$(curl -fsS https://jsr.io/@mtkruto/mtkruto/meta.json | jq -r .latest)}
+          jq --arg url "https://jsr.io/@mtkruto/mtkruto/$VERSION/" '.imports["mtkruto/"] = $url' deno.json > deno.json.tmp
+          mv deno.json.tmp deno.json
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build bundle
+        run: deno bundle --platform browser --minify -o ../../assets/lib/mtkruto.esmc.js entry.ts
+
+      - name: Test datacenters ping
+        run: seq 5 | xargs -n 1 -P 5 node test.mjs
+
+      - name: Commit changes
+        run: |
+          git add deno.json ../../assets/lib/mtkruto.esmc.js
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898099+github-actions[bot]@users.noreply.github.com' commit -m "Update MTKruto to $VERSION"
+          git push

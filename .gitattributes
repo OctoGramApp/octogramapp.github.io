@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.js   text whitespace=indent-with-non-tab,trailing-space,tabwidth=4
+*.css  text whitespace=indent-with-non-tab,trailing-space,tabwidth=4
+*.html text whitespace=indent-with-non-tab,trailing-space,tabwidth=4
+*.yml  text whitespace=trailing-space,tab-in-indent
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.tgs  binary

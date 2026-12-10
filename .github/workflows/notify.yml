@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -47,7 +47,7 @@ jobs:
 
       - name: Send message on Telegram
         if: success() && steps.get_commits.outputs.count != '0'
-        uses: appleboy/telegram-action@master
+        uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83
         with:
           to: ${{ secrets.TELEGRAM_TO }}
           token: ${{ secrets.TELEGRAM_TOKEN }}

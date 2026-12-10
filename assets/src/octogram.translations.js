@@ -98,11 +98,14 @@ function load() {
 	return new Promise((resolve) => {
 		const XML = new XMLHttpRequest();
 		XML.open('GET', composeUrl(), true);
+		XML.timeout = 3000;
 		XML.send();
 		XML.addEventListener('readystatechange', (e) => {
 			if (e.target.readyState === 4) {
 				if (e.target.status === 200) {
-					cachedTranslations = JSON.parse(e.target.responseText);
+					try {
+						cachedTranslations = JSON.parse(e.target.responseText);
+					} catch(_) {}
 				}
 
 				resolve();

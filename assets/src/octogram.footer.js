@@ -70,7 +70,7 @@ function appendLinkContainer(container, id) {
 			singleLinkContainer.appendChild(generateSingleLink({
 				text: getStringRef('FOOTER_SITE_PRIVACYPOLICY'),
 				onClick: () => {
-					if (utils.currentPageId !== privacyPolicy.id) {
+					if (utils.currentPageId !== privacyPolicy.id || privacyPolicy.isDcStatusPolicy) {
 						privacyPolicy.init();
 					}
 				}
@@ -78,7 +78,7 @@ function appendLinkContainer(container, id) {
 			singleLinkContainer.appendChild(generateSingleLink({
 				text: getStringRef('FOOTER_SITE_DCSTATUS_TERMS'),
 				onClick: () => {
-					if (utils.currentPageId !== privacyPolicy.id) {
+					if (utils.currentPageId !== privacyPolicy.id || !privacyPolicy.isDcStatusPolicy) {
 						privacyPolicy.init(true);
 					}
 				}

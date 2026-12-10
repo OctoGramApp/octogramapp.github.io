@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "mtkruto/": "https://jsr.io/@mtkruto/mtkruto/0.224.0/"
+  },
+  "lock": false
+}

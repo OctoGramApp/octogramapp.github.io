@@ -4,6 +4,7 @@ import {getStringRef} from "./octogram.translations.js";
 import * as footer from "./octogram.footer.js";
 import * as changelog from "./octogram.changelog.js";
 import * as privacyPolicy from "./octogram.privacy.js";
+import {getReleases} from "./octogram.requests.js";
 
 const id = 'homePage';
 
@@ -187,9 +188,7 @@ function createFeature(title, description, image, fromBottom = false) {
 	
 	const shadow = document.createElement('div');
 	shadow.classList.add('shadow');
-	const realImage = document.createElement('img');
-	realImage.classList.add('real-image');
-	realImage.src = '/assets/images/'+image;
+	const realImage = createScreenshot('real-image', image);
 	const deviceFrame = document.createElement('img');
 	deviceFrame.classList.add('frame');
 	deviceFrame.src = '/assets/images/DeviceFrameTelegram.Android.svg';
@@ -286,9 +285,7 @@ function generateFeatures() {
 }
 
 function generatePrivacyContentPreviewWithGlance(image, glanceViewsList, mustRemoveOnSmallScreens) {
-	const mainImage = document.createElement('img');
-	mainImage.classList.add('main-image');
-	mainImage.src = '/assets/images/'+image;
+	const mainImage = createScreenshot('main-image', image);
 	const shadow = document.createElement('div');
 	shadow.classList.add('shadow');
 
@@ -296,11 +293,9 @@ function generatePrivacyContentPreviewWithGlance(image, glanceViewsList, mustRem
 	glanceViews.classList.add('glance-views');
 	let i = 0;
 	for (const image of glanceViewsList) {
-		const glanceImage = document.createElement('img');
-		glanceImage.classList.add('view');
+		const glanceImage = createScreenshot('view', image);
 		glanceImage.classList.toggle('on-small', i >= 2);
 		glanceImage.dataset.i = i;
-		glanceImage.src = '/assets/images/'+image;
 		glanceViews.appendChild(glanceImage);
 		i++;
 	}
@@ -315,12 +310,22 @@ function generatePrivacyContentPreviewWithGlance(image, glanceViewsList, mustRem
 	return singlePrivacyPreview;
 }
 
+function createScreenshot(className, image) {
+	const screenshot = document.createElement('img');
+	screenshot.classList.add(className);
+	screenshot.loading = 'lazy';
+	screenshot.decoding = 'async';
+	screenshot.addEventListener('error', () => {
+		screenshot.src = '/assets/images/'+image;
+	}, { once: true });
+	screenshot.src = '/assets/images/'+image.replace(/\.(png|jpe?g)$/i, '.webp');
+	return screenshot;
+}
+
 function createDeviceWithMockup(image) {
 	const shadow = document.createElement('div');
 	shadow.classList.add('shadow');
-	const realImage = document.createElement('img');
-	realImage.classList.add('real-image');
-	realImage.src = '/assets/images/'+image;
+	const realImage = createScreenshot('real-image', image);
 	const featureImage = document.createElement('div');
 	featureImage.classList.add('device-image');
 	featureImage.appendChild(shadow);
@@ -454,19 +459,12 @@ function loadVersions() {
 	if (typeof precachedResponse != 'undefined') {
 		loadVersionsWithResponse(precachedResponse);
 	} else {
-		const XML = new XMLHttpRequest();
-		XML.open('GET', 'https://api.github.com/repos/OctoGramApp/OctoGram/releases?cache='+Math.random().toString(), true);
-		XML.send();
-		XML.addEventListener('readystatechange', (e) => {
-			if (e.target.readyState === 4 && e.target.status === 200) {
-				const response = JSON.parse(e.target.responseText);
-
-				if (response.length > 0) {
-					precachedResponse = response;
-					loadVersionsWithResponse(response);
-				}
+		getReleases().then((response) => {
+			if (response.length > 0) {
+				precachedResponse = response;
+				loadVersionsWithResponse(response);
 			}
-		});
+		}).catch(() => {});
 	}
 }
 

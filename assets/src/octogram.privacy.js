@@ -6,7 +6,7 @@ import {getStringRef} from "./octogram.translations.js";
 
 const id = 'privacyPolicy';
 
-let precachedResponse;
+let precachedResponses = {};
 let isDcStatusPolicy = false;
 
 function init(isDcStatus = false) {
@@ -93,16 +93,17 @@ function generateFakeLoadingCard() {
 }
 
 function loadPolicy(replaceTo) {
-	if (typeof precachedResponse != 'undefined') {
-		loadWithResponse(replaceTo, precachedResponse);
+	const policyName = isDcStatusPolicy ? 'dcStatusPolicy' : 'PrivacyPolicy';
+	if (typeof precachedResponses[policyName] != 'undefined') {
+		loadWithResponse(replaceTo, precachedResponses[policyName]);
 	} else {
 		const XML = new XMLHttpRequest();
-		XML.open('GET', 'https://raw.githubusercontent.com/OctoGramApp/assets/privacy_policy/privacyPolicy/'+(isDcStatusPolicy ? 'dcStatusPolicy' : 'PrivacyPolicy')+'.xml?cache='+Math.random().toString(), true);
+		XML.open('GET', 'https://raw.githubusercontent.com/OctoGramApp/assets/privacy_policy/privacyPolicy/'+policyName+'.xml?cache='+Math.random().toString(), true);
 		XML.send();
 		XML.addEventListener('readystatechange', (e) => {
 			if (e.target.readyState === 4 && e.target.status === 200) {
 				const response = e.target.response;
-				precachedResponse = response;
+				precachedResponses[policyName] = response;
 				loadWithResponse(replaceTo, response);
 			}
 		});
@@ -151,4 +152,5 @@ function loadWithResponse(replaceTo, response) {
 export {
 	id,
 	init,
+	isDcStatusPolicy,
 };
