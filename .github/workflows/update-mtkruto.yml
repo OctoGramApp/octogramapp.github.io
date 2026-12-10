@@ -38,7 +38,9 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: Build bundle
-        run: deno bundle --platform browser --minify -o ../../assets/lib/mtkruto.esmc.js entry.ts
+        run: |
+          deno bundle --platform browser --minify -o ../../assets/lib/mtkruto.esmc.js entry.ts
+          ! grep -o 'from"node:[a-z]*"' ../../assets/lib/mtkruto.esmc.js
 
       - name: Test datacenters ping
         run: seq 5 | xargs -n 1 -P 5 node test.mjs
