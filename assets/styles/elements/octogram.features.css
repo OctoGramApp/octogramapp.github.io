@@ -1,148 +1,148 @@
 body > .page > .features-standard {
-    min-height: max(1100px, 40vh);
-    width: 100%;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+	min-height: max(1100px, 40vh);
+	width: 100%;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	flex-direction: column;
 	padding-block: 150px;
-    overflow: hidden;
+	overflow: hidden;
 }
 
 body > .page > .features-standard .background {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background-color: #4062bb;
-    background-image: linear-gradient(316deg, #08040e 0%, #150738 74%);
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background-color: #4062bb;
+	background-image: linear-gradient(316deg, #08040e 0%, #150738 74%);
 }
 
 body > .page > .features-standard .waves {
-    pointer-events: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
+	pointer-events: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 2;
 }
 
 body > .page > .features-standard .waves svg {
-    position: absolute;
-    left: 0;
-    transform: scaleY(0.5) translateY(52%);
+	position: absolute;
+	left: 0;
+	transform: scaleY(0.5) translateY(52%);
 }
 
 body > .page > .features-standard .waves svg.top-1 {
-    top: 0;
-    transform: scaleY(0.5) translateY(-70%) rotate(180deg);
+	top: 0;
+	transform: scaleY(0.5) translateY(-70%) rotate(180deg);
 }
 
 body > .page > .features-standard .waves svg:not(.top-1) {
-    bottom: 0;
+	bottom: 0;
 }
 
 body > .page > .features-standard .content {
-    width: min(95vw, 1200px);
-    max-width: min(95vw, 1200px);
-    min-height: 800px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1;
-    gap: 150px;
+	width: min(95vw, 1200px);
+	max-width: min(95vw, 1200px);
+	min-height: 800px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1;
+	gap: 150px;
 }
 
 @media screen and (max-width: 1000px) {
-    body > .page > .features-standard .content {
-        flex-direction: column;
-    }
+	body > .page > .features-standard .content {
+		flex-direction: column;
+	}
 }
 
 body > .page > .features-standard .content .left-part lottie-player {
-    height: 170px;
-    width: 170px;
-    margin-bottom: 20px;
+	height: 170px;
+	width: 170px;
+	margin-bottom: 20px;
 }
 
 body > .page > .features-standard .content .left-part .title {
-    line-height: 40px;
-    color: #FFFFFF;
-    font-size: 2.5em;
-    font-weight: 600;
+	line-height: 40px;
+	color: #FFFFFF;
+	font-size: 2.5em;
+	font-weight: 600;
 }
 
 @media screen and (max-width: 1000px) {
-    body > .page > .features-standard .content .left-part {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-    }
+	body > .page > .features-standard .content .left-part {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-direction: column;
+	}
 
-    body > .page > .features-standard .content .left-part .title {
-        text-align: center;
-    }
+	body > .page > .features-standard .content .left-part .title {
+		text-align: center;
+	}
 }
 
 body > .page > .features-standard .content .left-part .title .bold {
-    color: #695bf5;
+	color: #695bf5;
 }
 
 body > .page > .features-standard .content .right-part {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 30px;
 }
 
 @media screen and (max-width: 1000px) {
-    body > .page > .features-standard .content .right-part {
-        max-width: min(500px, 100vw);
-    }
+	body > .page > .features-standard .content .right-part {
+		max-width: min(500px, 100vw);
+	}
 }
 
 body > .page > .features-standard .content .right-part .device-image {
-    width: 100%;
-    position: relative;
+	width: 100%;
+	position: relative;
 }
 
 body > .page > .features-standard .content .right-part .device-image .shadow {
-    position: absolute;
-    height: 50%;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 20%, transparent, transparent);
-    width: 100%;
-    transform: rotate(45deg) translateX(50%) translateY(-12%);
-    z-index: -1;
+	position: absolute;
+	height: 50%;
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 20%, transparent, transparent);
+	width: 100%;
+	transform: rotate(45deg) translateX(50%) translateY(-12%);
+	z-index: -1;
 }
 
 @media screen and (max-width: 1000px) {
-    body > .page > .features-standard .content .right-part .device-image .shadow {
-        display: none;
-    }
+	body > .page > .features-standard .content .right-part .device-image .shadow {
+		display: none;
+	}
 }
 
 body > .page > .features-standard .content .right-part .device-image:first-child {
-    transform: translateY(-10%);
+	transform: translateY(-10%);
 }
 
 body > .page > .features-standard .content .right-part .device-image:nth-child(3) {
-    transform: translateY(10%);
+	transform: translateY(10%);
 }
 
 body > .page > .features-standard .content .right-part .device-image img.real-image {
-    width: 100%;
+	width: 100%;
 }
 
 @media screen and (max-width: 1000px) {
-    body > .page > .features-standard .content .right-part .device-image {
-        transform: scale(1.8);
-    }
+	body > .page > .features-standard .content .right-part .device-image {
+		transform: scale(1.8);
+	}
 }
 
 body > .page > .features-standard .wavy-underline {
@@ -241,7 +241,7 @@ body > .page > .features-standard .privacy-content .privacy-views .single-privac
 	body > .page > .features-standard .privacy-content .privacy-views {
 		gap: 0;
 	}
-	
+
 	body > .page > .features-standard .privacy-content .privacy-views .single-privacy-preview.hide-on-small {
 		display: none;
 	}
@@ -264,19 +264,19 @@ body > .page > .features-standard .privacy-content .privacy-views .single-privac
 }
 
 body > .page > .features-standard .privacy-content .privacy-views .single-privacy-preview .shadow {
-    position: absolute;
-    height: 50%;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 20%, transparent, transparent);
-    width: 100%;
-    transform: rotate(45deg) translateX(50%) translateY(-12%);
-    z-index: -1;
+	position: absolute;
+	height: 50%;
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 20%, transparent, transparent);
+	width: 100%;
+	transform: rotate(45deg) translateX(50%) translateY(-12%);
+	z-index: -1;
 	top: 0;
 }
 
 @media screen and (max-width: 1000px) {
-    body > .page > .features-standard .privacy-content .privacy-views .single-privacy-preview .shadow {
-        display: none;
-    }
+	body > .page > .features-standard .privacy-content .privacy-views .single-privacy-preview .shadow {
+		display: none;
+	}
 }
 
 body > .page > .features-standard .privacy-content .privacy-views .single-privacy-preview .glance-views {

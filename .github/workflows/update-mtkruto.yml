@@ -47,5 +47,5 @@ jobs:
         run: |
           git add deno.json ../../assets/lib/mtkruto.esmc.js
           git diff --cached --quiet && exit 0
-          git -c user.name='github-actions[bot]' -c user.email='41898099+github-actions[bot]@users.noreply.github.com' commit -m "Update MTKruto to $VERSION"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update MTKruto to $VERSION"
           git push

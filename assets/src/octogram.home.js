@@ -39,19 +39,19 @@ function init() {
 	pageContainer.appendChild(footer.createElement());
 
 	document.body.appendChild(pageContainer);
-	
+
 	loadVersions();
-	
+
 	if (!particlesWorker) {
 		particlesWorker = new Worker('/assets/lib/particles-worker.js', { type: 'module' });
 	}
-	
+
 	window.addEventListener('resize', onResize);
-	
+
 	const canvasBoundingRect = particlesCanvas.getBoundingClientRect();
 	particlesCanvas.width = canvasBoundingRect.width;
 	particlesCanvas.height = canvasBoundingRect.height;
-	
+
 	const offscreen = particlesCanvas.transferControlToOffscreen();
 	particlesWorker.postMessage({ canvas: offscreen }, [offscreen]);
 }
@@ -75,7 +75,7 @@ function onResize() {
 		}
 
 		particlesWorker.postMessage({ canvas: false });
-		
+
 		particlesOnResizeTimeout = setTimeout(() => {
 			const canvasBoundingRect = particlesCanvas.getBoundingClientRect();
 			particlesWorker.postMessage({ resize: true, width: canvasBoundingRect.width, height: canvasBoundingRect.height });
@@ -158,22 +158,22 @@ function generateAiFeatures() {
 	messageTitle.classList.add('title');
 	messageTitle.textContent = getStringRef('AI_TITLE');
 	messageTitle.appendChild(lampIcon);
-	
+
 	const featuresList = document.createElement('div');
 	featuresList.classList.add('features-list');
 	featuresList.appendChild(createFeature(getStringRef('AI_FEAT_1'), getStringRef('AI_FEAT_1_DESC'), 'ManyProvidersFeat1.png'));
 	featuresList.appendChild(createFeature(getStringRef('AI_FEAT_2'), getStringRef('AI_FEAT_2_DESC'), 'ChatContextFeat2.png'));
 	featuresList.appendChild(createFeature(getStringRef('AI_FEAT_3'), getStringRef('AI_FEAT_3_DESC'), 'CustomModelsFeat3.png', true));
-	
+
 	const featuresContainer = document.createElement('div');
 	featuresContainer.classList.add('features-container');
 	featuresContainer.appendChild(messageTitle);
 	featuresContainer.appendChild(featuresList);
-	
+
 	const features = document.createElement('div');
 	features.classList.add('features');
 	features.appendChild(featuresContainer);
-	
+
 	return features;
 }
 
@@ -181,11 +181,11 @@ function createFeature(title, description, image, fromBottom = false) {
 	const featureTitle = document.createElement('div');
 	featureTitle.classList.add('feature-title');
 	featureTitle.textContent = title;
-	
+
 	const featureDescription = document.createElement('div');
 	featureDescription.classList.add('feature-description');
 	featureDescription.textContent = description;
-	
+
 	const shadow = document.createElement('div');
 	shadow.classList.add('shadow');
 	const realImage = createScreenshot('real-image', image);
@@ -197,21 +197,21 @@ function createFeature(title, description, image, fromBottom = false) {
 	featureImage.appendChild(shadow);
 	featureImage.appendChild(realImage);
 	featureImage.appendChild(deviceFrame);
-	
+
 	const feature = document.createElement('div');
 	feature.classList.add('feature');
 	feature.classList.toggle('from-bottom', fromBottom);
 	feature.appendChild(featureTitle);
 	feature.appendChild(featureDescription);
 	feature.appendChild(featureImage);
-	
+
 	return feature;
 }
 
 function generateFeatures() {
 	const background = document.createElement('div');
 	background.classList.add('background');
-	
+
 	const leftPartSticker = document.createElement('lottie-player');
 	leftPartSticker.toggleAttribute('autoplay');
 	leftPartSticker.toggleAttribute('loop');
@@ -223,13 +223,13 @@ function generateFeatures() {
 	leftPart.classList.add('left-part');
 	leftPart.appendChild(leftPartSticker);
 	leftPart.appendChild(leftPartTitle);
-	
+
 	const rightPart = document.createElement('div');
 	rightPart.classList.add('right-part');
 	rightPart.appendChild(createDeviceWithMockup('AppearanceGen1.png'));
 	rightPart.appendChild(createDeviceWithMockup('AppearanceGen2.png'));
 	rightPart.appendChild(createDeviceWithMockup('AppearanceGen3.png'));
-	
+
 	const featuresContent = document.createElement('div');
 	featuresContent.classList.add('content', 'customization-style');
 	featuresContent.appendChild(leftPart);
@@ -250,7 +250,7 @@ function generateFeatures() {
 	privacyContentTitle.classList.add('top-part');
 	privacyContentTitle.appendChild(privacyContentSticker);
 	privacyContentTitle.appendChild(privacyContentTitleContent);
-	
+
 	const privacyContentViews = document.createElement('div');
 	privacyContentViews.classList.add('privacy-views');
 	privacyContentViews.appendChild(generatePrivacyContentPreviewWithGlance(
@@ -268,11 +268,11 @@ function generateFeatures() {
 	privacyContent.classList.add('privacy-content');
 	privacyContent.appendChild(privacyContentTitle);
 	privacyContent.appendChild(privacyContentViews);
-	
+
 	const upperWaves = document.createElement('div');
 	upperWaves.classList.add('waves');
 	initBackground(upperWaves);
-	
+
 	const features = document.createElement('div');
 	features.classList.add('features-standard');
 	features.appendChild(background);
@@ -280,7 +280,7 @@ function generateFeatures() {
 	features.appendChild(separator);
 	features.appendChild(privacyContent);
 	features.appendChild(upperWaves);
-	
+
 	return features;
 }
 

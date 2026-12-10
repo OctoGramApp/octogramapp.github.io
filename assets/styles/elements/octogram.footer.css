@@ -1,138 +1,138 @@
 body > .page > .footer {
-  width: 100%;
-  background: #12062a;
-  margin-top: 250px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  position: relative;
-  box-sizing: border-box;
+	width: 100%;
+	background: #12062a;
+	margin-top: 250px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	position: relative;
+	box-sizing: border-box;
 }
 
 @media (max-width: 800px) {
-  body > .page > .footer {
-    margin-top: 100px;
-  }
+	body > .page > .footer {
+		margin-top: 100px;
+	}
 }
 
 body > .page > .footer svg.btm-1 {
-  position: absolute;
-  top: 0;
-  transform: scaleY(0.5) translateY(-140%);
+	position: absolute;
+	top: 0;
+	transform: scaleY(0.5) translateY(-140%);
 }
 
 body > .page > .footer > .text {
-  color: #FFFFFF;
-  text-align: center;
-  margin-bottom: 20px;
-  padding-inline: 20px;
+	color: #FFFFFF;
+	text-align: center;
+	margin-bottom: 20px;
+	padding-inline: 20px;
 }
 
 body > .page > .footer > .text a {
-  text-decoration: none;
-  color: #695bf5;
+	text-decoration: none;
+	color: #695bf5;
 }
 
 body > .page > .footer .links {
-  display: flex;
-  justify-content: space-evenly;
-  width: 100%;
-  max-width: 60vw;
-  padding: 35px;
+	display: flex;
+	justify-content: space-evenly;
+	width: 100%;
+	max-width: 60vw;
+	padding: 35px;
 }
 
 @media screen and (max-width: 730px) {
-  body > .page > .footer .links {
-    flex-direction: column;
-    max-width: 80vw;
-  }
+	body > .page > .footer .links {
+		flex-direction: column;
+		max-width: 80vw;
+	}
 }
 
 @media screen and (min-width: 731px) {
-  body > .page > .footer .links .single-link-container .link-title .expand {
-    display: none;
-  }
+	body > .page > .footer .links .single-link-container .link-title .expand {
+		display: none;
+	}
 }
 
 body > .page > .footer .links .single-link-container {
-  display: flex;
-  flex-direction: column;
-  min-width: 190px;
+	display: flex;
+	flex-direction: column;
+	min-width: 190px;
 }
 
 @media screen and (max-width: 730px) {
-  body > .page > .footer .links .single-link-container {
-    max-height: calc(30px * 5);
-    overflow: hidden;
-    transition: 0.4s max-height, 0.4s margin-bottom;
-  }
+	body > .page > .footer .links .single-link-container {
+		max-height: calc(30px * 5);
+		overflow: hidden;
+		transition: 0.4s max-height, 0.4s margin-bottom;
+	}
 
-  body > .page > .footer .links .single-link-container:not(.expanded) {
-    cursor: pointer;
-    max-height: 30px;
-  }
+	body > .page > .footer .links .single-link-container:not(.expanded) {
+		cursor: pointer;
+		max-height: 30px;
+	}
 
-  body > .page > .footer .links .single-link-container.expanded {
-    margin-bottom: 15px;
-  }
+	body > .page > .footer .links .single-link-container.expanded {
+		margin-bottom: 15px;
+	}
 }
 
 body > .page > .footer .links .single-link-container .link-title {
-  color: #ffffffb8;
-  font-size: 1.3em;
-  text-transform: uppercase;
-  position: relative;
+	color: #ffffffb8;
+	font-size: 1.3em;
+	text-transform: uppercase;
+	position: relative;
 }
 
 body > .page > .footer .links .single-link-container .link-title .expand {
-  position: absolute;
-  right: 0;
-  filter: invert(1);
-  transition: 0.4s transform;
+	position: absolute;
+	right: 0;
+	filter: invert(1);
+	transition: 0.4s transform;
 }
 
 body > .page > .footer .links .single-link-container.expanded .link-title .expand {
-  transform: rotateX(180deg);
+	transform: rotateX(180deg);
 }
 
 body > .page > .footer .links .single-link-container .link {
-  color: #695bf5;
-  text-decoration: none;
-  margin-bottom: 4px;
-  padding-left: 20px;
-  position: relative;
-  transition: 0.4s padding-left,  0.4s opacity;
+	color: #695bf5;
+	text-decoration: none;
+	margin-bottom: 4px;
+	padding-left: 20px;
+	position: relative;
+	transition: 0.4s padding-left,  0.4s opacity;
 }
 
 body > .page > .footer .links .single-link-container a.link:not([href]) {
-  cursor: pointer;
+	cursor: pointer;
 }
 
 body > .page > .footer .links:has(.link:hover) .single-link-container .link {
-  opacity: 0.2;
+	opacity: 0.2;
 }
 
 body > .page > .footer .links .single-link-container .link:hover {
-  opacity: 1 !important;
+	opacity: 1 !important;
 }
 
 body > .page > .footer .links .single-link-container .link:nth-child(2) {
-  margin-top: 10px;
+	margin-top: 10px;
 }
 
 body > .page > .footer .links .single-link-container .link .icon {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  left: 0;
-  filter: invert(1);
-  transition: 0.4s left;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	left: 0;
+	filter: invert(1);
+	transition: 0.4s left;
 }
 
 body > .page > .footer .links .single-link-container .link .text {
-  z-index: 0;
-  position: relative;
-  width: fit-content;
-  padding-right: 10px;
+	z-index: 0;
+	position: relative;
+	width: fit-content;
+	padding-right: 10px;
 }

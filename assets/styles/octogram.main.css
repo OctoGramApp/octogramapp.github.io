@@ -1,57 +1,57 @@
 :root {
-      scroll-behavior: smooth;
-      font-family: 'National Park', sans-serif;
-      overflow-x: hidden;
-      overscroll-behavior: none;
+	scroll-behavior: smooth;
+	font-family: 'National Park', sans-serif;
+	overflow-x: hidden;
+	overscroll-behavior: none;
 }
 
 body {
-    background: #0f031e;
-    box-sizing: border-box;
-    margin: 0;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    user-select: none;
-    -moz-user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent; 
+	background: #0f031e;
+	box-sizing: border-box;
+	margin: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
 }
 
 body > .page {
-    height: 100vh;
-    width: 100vw;
-    overflow-y: auto;
-    overflow-x: hidden;
-    opacity: 0;
-    animation: 0.4s appearOpacity 0.2s forwards;
+	height: 100vh;
+	width: 100vw;
+	overflow-y: auto;
+	overflow-x: hidden;
+	opacity: 0;
+	animation: 0.4s appearOpacity 0.2s forwards;
 }
 
 
 @media (max-width: 900px) {
-    body > .page {
-        padding-top: 60px;
-        box-sizing: border-box;
-    }
+	body > .page {
+		padding-top: 60px;
+		box-sizing: border-box;
+	}
 }
 
 @keyframes appearOpacity {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
 }
 
 @supports (overflow-y: overlay) {
-    body > .page {
-        overflow-y: overlay;
-    }
+	body > .page {
+		overflow-y: overlay;
+	}
 }
 
 body > .page.js-error {
-    display: none;
+	display: none;
 }
 
 body > .page::-webkit-scrollbar {
@@ -73,12 +73,12 @@ body > .page::-webkit-scrollbar-thumb {
 }
 
 body > .page img {
-    pointer-events: none;
+	pointer-events: none;
 }
 
 body .selectable,
 body > .page > .card .content .body .message {
-    user-select: text;
-    -moz-user-select: text;
-    -webkit-user-select: text;
+	user-select: text;
+	-moz-user-select: text;
+	-webkit-user-select: text;
 }

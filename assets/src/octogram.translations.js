@@ -65,8 +65,8 @@ const TRANSLATIONS_REF = {
 	CHANGELOG_DOWNLOAD_SELECT: 'Select your option',
 	CHANGELOG_DOWNLOAD_BUTTON: 'Download',
 
-  PRIVACY_GLANCE: '<b>Privacy</b> at a glance',
-	
+	PRIVACY_GLANCE: '<b>Privacy</b> at a glance',
+
 	AI_TITLE: 'Now with AI',
 	AI_FEAT_1: 'So many providers. Total freedom.',
 	AI_FEAT_1_DESC: 'Access the power of Gemini, ChatGPT, and OpenRouter — all in one place, ready when you need them most.',
@@ -74,7 +74,7 @@ const TRANSLATIONS_REF = {
 	AI_FEAT_2_DESC: 'Automatically use past messages to boost replies. Use Ask on Media to get instant insights from photos, videos, and more.',
 	AI_FEAT_3: 'Create your own AI. Unlimited possibilities.',
 	AI_FEAT_3_DESC: 'Design fully customizable models with your own prompts. Tailor OctoGram AI to your unique style and needs.',
-	
+
 	FT_T: 'All the\n<b>customizations</b>\nyou like.',
 
 	DOWNLOAD_TITLE: 'The experience begins',

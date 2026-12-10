@@ -54,19 +54,19 @@ addEventListener('message', (e) => {
 		killedState = true;
 		return;
 	}
-	
+
 	const canvas = e.data.canvas || sharedCanvas;
 	sharedCanvas = canvas;
-	
+
 	if (!canvas) {
 		return;
 	}
-	
+
 	if (e.data.width && e.data.height) {
 		canvas.width = e.data.width;
 		canvas.height = e.data.height;
 	}
-	
+
 	killedState = false;
 	const ctx = canvas.getContext('2d');
 	const width = canvas.width;
@@ -78,11 +78,11 @@ addEventListener('message', (e) => {
 
 	function animate() {
 		ctx.clearRect(0, 0, width, height);
-		
+
 		if (killedState) {
 			return;
 		}
-		
+
 		for (const star of stars) {
 			star.update();
 			star.draw();

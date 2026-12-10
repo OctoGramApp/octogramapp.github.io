@@ -1,297 +1,297 @@
 body > .page > .download {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 body > .page > .download .content {
-  position: relative;
-  overflow: hidden;
-  min-height: max(400px, 30vh);
-  max-width: min(95vw, 1400px);
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
+	position: relative;
+	overflow: hidden;
+	min-height: max(400px, 30vh);
+	max-width: min(95vw, 1400px);
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
 }
 
 @media (max-width: 900px) {
-  body > .page > .download .content {
-    flex-direction: column;
-    gap: 30px;
-  }
+	body > .page > .download .content {
+		flex-direction: column;
+		gap: 30px;
+	}
 }
 
 body > .page > .download .content .message {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
 }
 
 body > .page > .download .content .message lottie-player {
-  width: 150px;
+	width: 150px;
 }
 
 body > .page > .download .content .message .title {
-  color: #FFFFFF;
-  font-size: 2.3em;
-  font-weight: 600;
-  text-align: center;
+	color: #FFFFFF;
+	font-size: 2.3em;
+	font-weight: 600;
+	text-align: center;
 }
 
 body > .page > .download .content .message .description {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 1.3em;
-  max-width: max(25vw, 400px);
-  text-align: center;
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 1.3em;
+	max-width: max(25vw, 400px);
+	text-align: center;
 }
 
 body > .page > .download .content .right {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  flex-direction: column;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-around;
+	flex-direction: column;
 }
 
 @media (max-width: 900px) {
-  body > .page > .download .content .right {
-    width: 100%;
-    max-width: max(25vw, 400px);
-  }
+	body > .page > .download .content .right {
+		width: 100%;
+		max-width: max(25vw, 400px);
+	}
 }
 
 body > .page > .download .content .right .files {
-  width: 100%;
-  max-width: 375px;
-  padding: 17px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #28115a66;
-  border-radius: 15px;
-  cursor: pointer;
-  overflow: hidden;
-  position: relative;
-  text-decoration: none;
-  box-sizing: border-box;
-  transition: 0.4s border-color;
+	width: 100%;
+	max-width: 375px;
+	padding: 17px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #28115a66;
+	border-radius: 15px;
+	cursor: pointer;
+	overflow: hidden;
+	position: relative;
+	text-decoration: none;
+	box-sizing: border-box;
+	transition: 0.4s border-color;
 }
 
 body > .page > .download .content .right .files:hover {
-  border-color: #3d358b;
+	border-color: #3d358b;
 }
 
 body > .page > .download .content .right .files::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  width: 100%;
-  z-index: 1;
-  pointer-events: none;
-  background: #3d358b;
-  clip-path: circle(0% at 25% 50%);
-  transition: 0.4s clip-path;
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	width: 100%;
+	z-index: 1;
+	pointer-events: none;
+	background: #3d358b;
+	clip-path: circle(0% at 25% 50%);
+	transition: 0.4s clip-path;
 }
 
 body > .page > .download .content .right .files:hover::before {
-  clip-path: circle(100%);
+	clip-path: circle(100%);
 }
 
 body > .page > .download .content .right .files .file-icon-container {
-  margin-right: 15px;
-  position: relative;
+	margin-right: 15px;
+	position: relative;
 }
 
 body > .page > .download .content .right .files .file-icon-container .icon {
-  height: 70px;
-  width: 70px;
+	height: 70px;
+	width: 70px;
 }
 
 body > .page > .download .content .right .files .file-icon-container .size {
-  position: absolute;
-  bottom: 9px;
-  font-size: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  color: #FFFFFF;
+	position: absolute;
+	bottom: 9px;
+	font-size: 15px;
+	left: 50%;
+	transform: translateX(-50%);
+	text-align: center;
+	color: #FFFFFF;
 }
 
 body > .page > .download .content .right .files .right-container {
-  z-index: 1;
-  transition: 0.4s margin-left;
+	z-index: 1;
+	transition: 0.4s margin-left;
 }
 
 body > .page > .download .content .right .files:hover .right-container {
-  margin-left: calc(-1 * 70px - 15px);
+	margin-left: calc(-1 * 70px - 15px);
 }
 
 body > .page > .download .content .right .files .right-container .title {
-  font-size: 20px;
-  color: #FFFFFF;
+	font-size: 20px;
+	color: #FFFFFF;
 }
 
 body > .page > .download .content .right .files .right-container .description {
-  color: rgba(255, 255, 255, 0.8);
+	color: rgba(255, 255, 255, 0.8);
 }
 
 body > .page > .download .content .right .separator {
-  width: 50%;
-  max-width: 375px;
-  background: rgba(255, 255, 255, 0.2);
-  height: 1px;
-  margin-block: 20px;
-  position: relative;
+	width: 50%;
+	max-width: 375px;
+	background: rgba(255, 255, 255, 0.2);
+	height: 1px;
+	margin-block: 20px;
+	position: relative;
 }
 
 body > .page > .download .content .right .separator::after {
-  content: var(--text);
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translateX(-50%) translateY(-60%);
-  background: #0f031e;
-  color: rgba(255, 255, 255, 0.5);
-  padding-inline: 20px;
+	content: var(--text);
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translateX(-50%) translateY(-60%);
+	background: #0f031e;
+	color: rgba(255, 255, 255, 0.5);
+	padding-inline: 20px;
 }
 
 body > .page > .download .content .right .stores {
-  width: 100%;
-  max-width: 375px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+	width: 100%;
+	max-width: 375px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
 }
 
 body > .page > .download .content .right .stores .store {
-  height: 4.5em;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border-radius: 15px;
-  position: relative;
-  cursor: pointer;
-  overflow: hidden;
-  background: var(--primary);
+	height: 4.5em;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	border-radius: 15px;
+	position: relative;
+	cursor: pointer;
+	overflow: hidden;
+	background: var(--primary);
 }
 
 body > .page > .download .content .right .stores a.store {
-  text-decoration: none;
+	text-decoration: none;
 }
 
 body > .page > .download .content .right .stores .store[data-id="apkmirror"] {
-  --primary: #f76912;
-  --text-width: 156.2px;
+	--primary: #f76912;
+	--text-width: 156.2px;
 }
 
 body > .page > .download .content .right .stores .store[data-id="apkpure"] {
-  --primary: #001c18;
-  --text-width: 129.61px;
+	--primary: #001c18;
+	--text-width: 129.61px;
 }
 
 body > .page > .download .content .right .stores .store[data-id="appcenter"] {
-  --primary: #4f1428;
-  --text-width: 166.19px;
+	--primary: #4f1428;
+	--text-width: 166.19px;
 }
 
 body > .page > .download .content .right .stores .store[data-id="playstore"] {
-  --primary: #000000;
-  --text-width: 147.14px;
+	--primary: #000000;
+	--text-width: 147.14px;
 }
 
 body > .page > .download .content .right .stores .store .icon {
-  border-radius: 25%;
-  overflow: hidden;
-  transition: 0.4s transform;
+	border-radius: 25%;
+	overflow: hidden;
+	transition: 0.4s transform;
 }
 
 @media screen and (min-width: 650px) {
-  body > .page > .download .content .right .stores .store .icon {
-    z-index: 1;
-  }
+	body > .page > .download .content .right .stores .store .icon {
+		z-index: 1;
+	}
 
-  body > .page > .download .content .right .stores .store:not(.unavailable):hover .icon {
-    transform: scale(0.8) translateY(-25%);
-  }
+	body > .page > .download .content .right .stores .store:not(.unavailable):hover .icon {
+		transform: scale(0.8) translateY(-25%);
+	}
 }
 
 body > .page > .download .content .right .stores .store .icon.need-border {
-  background: var(--primary);
-  width: 3em;
-  height: 3em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+	background: var(--primary);
+	width: 3em;
+	height: 3em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 body > .page > .download .content .right .stores .store .icon img {
-  width: 3em;
-  height: 3em;
+	width: 3em;
+	height: 3em;
 }
 
 body > .page > .download .content .right .stores .store .icon.need-border img {
-  width: 1.5em;
-  height: 1.5em;
+	width: 1.5em;
+	height: 1.5em;
 }
 
 body > .page > .download .content .right .stores .store .description {
-  color: rgba(255, 255, 255, 0.95);
-  font-size: 0.9em;
+	color: rgba(255, 255, 255, 0.95);
+	font-size: 0.9em;
 }
 
 body > .page > .download .content .right .stores .store .access-icon {
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
-  opacity: 0;
-  pointer-events: none;
-  transition: 0.4s top, 0.4s opacity;
+	position: absolute;
+	top: -20px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 1;
+	opacity: 0;
+	pointer-events: none;
+	transition: 0.4s top, 0.4s opacity;
 }
 
 @media screen and (max-width: 650px) {
-  body > .page > .download .content .right .stores .store:hover .access-icon {
-    top: 0px;
-    opacity: 1;
-  }
+	body > .page > .download .content .right .stores .store:hover .access-icon {
+		top: 0px;
+		opacity: 1;
+	}
 }
 
 body > .page > .download .content .right .stores .store .continue {
-  position: absolute;
-  bottom: -100%;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  color: #FFFFFF;
-  font-weight: 500;
-  z-index: 1;
-  opacity: 0;
-  transition: 0.4s bottom, 0.4s opacity;
+	position: absolute;
+	bottom: -100%;
+	left: 0;
+	width: 100%;
+	text-align: center;
+	color: #FFFFFF;
+	font-weight: 500;
+	z-index: 1;
+	opacity: 0;
+	transition: 0.4s bottom, 0.4s opacity;
 }
 
 body > .page > .download .content .right .stores .store:hover .continue {
-  bottom: 8px;
-  opacity: 1;
+	bottom: 8px;
+	opacity: 1;
 }
 
 body > .page > .download .content.unavailable-apk .from-apk .files,
 body > .page > .download .content.unavailable-apk .separator,
 body > .page > .download .content.unavailable-apk > .message {
-  display: none;
+	display: none;
 }
 
 body > .page > .download .content.unavailable-apk .from-apk .message {
-  text-align: center;
+	text-align: center;
 }

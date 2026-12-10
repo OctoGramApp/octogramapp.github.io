@@ -1,54 +1,54 @@
 body > .splash {
-  position: fixed;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100vw;
-  height: 100vh;
-  z-index: 5;
-  transition: 0.4s transform, 0.4s opacity;
+	position: fixed;
+	top: 0;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100vw;
+	height: 100vh;
+	z-index: 5;
+	transition: 0.4s transform, 0.4s opacity;
 }
 
 body > .splash.disappear {
-  transform: scale(1.1);
-  opacity: 0;
+	transform: scale(1.1);
+	opacity: 0;
 }
 
 body > .splash .shape {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translateX(-50%) translateY(-50%) scale(0.5);
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: rgb(38, 29, 128);
-  opacity: 0;
-  animation: 0.4s updateBaseShape forwards;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translateX(-50%) translateY(-50%) scale(0.5);
+	width: 150px;
+	height: 150px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: rgb(38, 29, 128);
+	opacity: 0;
+	animation: 0.4s updateBaseShape forwards;
 }
 
 @keyframes updateBaseShape {
-  to {
-    transform: translateX(-50%) translateY(-50%) scale(1);
-    opacity: 1;
-  }
+	to {
+		transform: translateX(-50%) translateY(-50%) scale(1);
+		opacity: 1;
+	}
 }
 
 body > .splash .applogo {
-  width: 100px;
-  height: 100px;
-  filter: invert(1);
-  transform: scale(0.5);
-  opacity: 0;
-  animation: 0.4s updateAppLogo 0.2s forwards;
+	width: 100px;
+	height: 100px;
+	filter: invert(1);
+	transform: scale(0.5);
+	opacity: 0;
+	animation: 0.4s updateAppLogo 0.2s forwards;
 }
 
 @keyframes updateAppLogo {
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
 }
